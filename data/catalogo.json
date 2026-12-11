@@ -37,6 +37,13 @@
       "creato": "2026-12-11T18:24:59.237Z",
       "parent": "vecchi-device",
       "copertina": "files/vintagepod/copertina-1797013499238.jpg"
+    },
+    {
+      "id": "gamephone",
+      "nome": "GamePhone",
+      "descrizione": "Nostalgico dei vecchi GameBoy?",
+      "creato": "2026-12-11T18:29:42.019Z",
+      "parent": "vecchi-device"
     }
   ],
   "file": [

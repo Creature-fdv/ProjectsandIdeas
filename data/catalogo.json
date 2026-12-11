@@ -1,4 +1,12 @@
 {
-  "progetti": [],
+  "progetti": [
+    {
+      "id": "vecchi-device",
+      "nome": "Vecchi Device",
+      "descrizione": "Qualche link utile per ridare vita a quei vecchi device che tieni nel cassetto a prendere polvere.",
+      "creato": "2026-12-11T17:27:22.681Z",
+      "copertina": "files/vecchi-device/copertina-1797010042685.jpg"
+    }
+  ],
   "file": []
 }

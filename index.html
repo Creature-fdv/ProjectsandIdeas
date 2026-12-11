@@ -33,7 +33,14 @@ main{max-width:1200px;margin:0 auto;padding:24px 22px 60px}
 .btn.ghost{background:transparent;color:var(--dark)}
 .btn:disabled{opacity:.5;cursor:default}
 .tag{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--ink);color:#fff}
-.tag.pdf{background:var(--dark)} .tag.img{background:var(--light);color:var(--dark)}
+.tag.pdf{background:var(--dark)} .tag.img{background:var(--light);color:var(--dark)} .tag.link{background:#fff;color:var(--dark);border:1px solid var(--dark)}
+.linkico{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--light);font-weight:600;font-size:13px;padding:0 12px;text-align:center;word-break:break-all}
+.linkico i{font-style:normal;font-size:40px}
+.seg{display:flex;border:1px solid var(--dark);border-radius:999px;overflow:hidden;margin-top:4px}
+.seg button{flex:1;border:0;background:#fff;color:var(--dark);padding:8px;cursor:pointer}
+.seg button.on{background:var(--dark);color:#fff}
+.cov{display:flex;gap:10px;align-items:center;margin-top:6px}
+.cov img{width:70px;height:48px;object-fit:cover;border-radius:8px}
 h1{font-size:30px;font-weight:800;color:var(--dark);margin:6px 0 4px;letter-spacing:-.01em}
 .sub{color:var(--mute);margin:0 0 20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
@@ -105,6 +112,12 @@ function isAdmin(){ return !!(cfg && cfg.token && cfg.owner && cfg.repo); }
 function b64encodeText(str){ return btoa(unescape(encodeURIComponent(str))); }
 function b64decodeText(b64){ return decodeURIComponent(escape(atob(b64.replace(/\n/g,'')))); }
 function projectById(id){ for(var i=0;i<cat.progetti.length;i++) if(cat.progetti[i].id===id) return cat.progetti[i]; return null; }
+function ytId(u){ var m = String(u||'').match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/); return m ? m[1] : null; }
+function domain(u){ try { return new URL(u).hostname.replace(/^www\./,''); } catch(e){ return u; } }
+function rawUrl(path){
+  if(isAdmin()) return 'https://raw.githubusercontent.com/' + cfg.owner + '/' + cfg.repo + '/' + (cfg.branch || 'main') + '/' + path.split('/').map(encodeURIComponent).join('/');
+  return path.split('/').map(encodeURIComponent).join('/');
+}
 function filesOf(id){ return cat.file.filter(function(f){ return f.progetto === id; }); }
 
 /* ---------- GitHub API (solo admin) ---------- */
@@ -158,6 +171,7 @@ function loadCatalog(){
   });
 }
 function fileUrl(f){
+  if(f.tipo === 'link') return f.url;
   if(isAdmin()) return 'https://raw.githubusercontent.com/' + cfg.owner + '/' + cfg.repo + '/' + (cfg.branch || 'main') + '/' + f.path.split('/').map(encodeURIComponent).join('/');
   return f.path.split('/').map(encodeURIComponent).join('/');
 }
@@ -165,7 +179,7 @@ function fileUrl(f){
 /* ---------- rendering ---------- */
 function renderAdminBar(){
   $('adminBar').innerHTML = isAdmin()
-    ? '<button class="btn acc" onclick="openUpload()">+ Carica file</button><button class="btn ghost" onclick="openProject()">+ Progetto</button>'
+    ? '<button class="btn acc" onclick="openUpload()">+ Aggiungi</button><button class="btn ghost" onclick="openProject()">+ Progetto</button>'
     : '';
 }
 function goHome(){ current = null; $('q').value = ''; render(); window.scrollTo(0,0); }
@@ -173,24 +187,29 @@ function openProjectView(id){ current = id; $('q').value = ''; render(); window.
 
 function projectCard(p){
   var fs = filesOf(p.id);
-  var cover = null;
-  for(var i=0;i<fs.length;i++) if(fs[i].tipo === 'image'){ cover = fs[i]; break; }
+  var coverUrl = p.copertina ? rawUrl(p.copertina) : null;
+  if(!coverUrl) for(var i=0;i<fs.length;i++) if(fs[i].tipo === 'image'){ coverUrl = fileUrl(fs[i]); break; }
+  var cover = coverUrl;
     var th = cover
-    ? '<img loading="lazy" src="' + esc(fileUrl(cover)) + '" alt="">'
+    ? '<img loading="lazy" src="' + esc(coverUrl) + '" alt="">'
     : '<div class="big">' + esc(p.nome.charAt(0).toUpperCase()) + '</div>';
   return '<div class="card" onclick="openProjectView(\'' + esc(p.id) + '\')">' +
     '<div class="thumb" style="' + (cover ? '' : 'background:var(--dark)') + '">' + th + '</div>' +
     '<div class="body"><b>' + esc(p.nome) + '</b><div class="meta">' + fs.length + ' file' + (p.descrizione ? ' · ' + esc(p.descrizione) : '') + '</div></div></div>';
 }
 function fileCard(f, showProject){
-  var th = f.tipo === 'image'
-    ? '<img loading="lazy" src="' + esc(fileUrl(f)) + '" alt="">'
-    : '<div class="pdfico">PDF</div>';
+  var th, yt = f.tipo === 'link' ? ytId(f.url) : null;
+  if(f.tipo === 'image') th = '<img loading="lazy" src="' + esc(fileUrl(f)) + '" alt="">';
+  else if(yt) th = '<img loading="lazy" src="https://img.youtube.com/vi/' + yt + '/hqdefault.jpg" alt="">';
+  else if(f.tipo === 'link') th = '<div class="linkico"><i>🔗</i>' + esc(domain(f.url)) + '</div>';
+  else th = '<div class="pdfico">PDF</div>';
+  var tagCls = f.tipo === 'pdf' ? 'pdf' : f.tipo === 'link' ? 'link' : 'img';
+  var tagTxt = f.tipo === 'pdf' ? 'PDF' : f.tipo === 'link' ? (yt ? 'Video' : 'Link') : 'Immagine';
   var pr = showProject ? projectById(f.progetto) : null;
   return '<div class="card" onclick="openViewer(\'' + esc(f.id) + '\')">' +
     (isAdmin() ? '<button class="x" title="Elimina" onclick="event.stopPropagation();removeFile(\'' + esc(f.id) + '\')">✕</button>' : '') +
-    '<div class="thumb">' + th + '</div>' +
-    '<div class="body"><span class="tag ' + (f.tipo === 'pdf' ? 'pdf' : 'img') + '">' + (f.tipo === 'pdf' ? 'PDF' : 'Immagine') + '</span> ' +
+    '<div class="thumb"' + (f.tipo === 'link' && !yt ? ' style="background:var(--dark)"' : '') + '>' + th + '</div>' +
+    '<div class="body"><span class="tag ' + tagCls + '">' + tagTxt + '</span> ' +
     '<b style="margin-top:6px">' + esc(f.titolo) + '</b>' +
     '<div class="meta">' + (pr ? esc(pr.nome) + ' · ' : '') + fmtDate(f.caricato) + (f.dimensione ? ' · ' + fmtSize(f.dimensione) : '') + '</div>' +
     (f.note ? '<div class="meta" style="margin-top:4px">' + esc(f.note) + '</div>' : '') +
@@ -202,7 +221,7 @@ function render(){
   var m = $('main');
   if(q){
     var ps = cat.progetti.filter(function(p){ return (p.nome + ' ' + (p.descrizione||'')).toLowerCase().indexOf(q) >= 0; });
-    var fs = cat.file.filter(function(f){ return (f.titolo + ' ' + (f.note||'') + ' ' + f.nome).toLowerCase().indexOf(q) >= 0; });
+    var fs = cat.file.filter(function(f){ return (f.titolo + ' ' + (f.note||'') + ' ' + (f.nome||'') + ' ' + (f.url||'')).toLowerCase().indexOf(q) >= 0; });
     m.innerHTML = '<h1>Risultati</h1><p class="sub">“' + esc(q) + '”</p>' +
       (ps.length ? '<div class="section">Progetti</div><div class="grid">' + ps.map(projectCard).join('') + '</div>' : '') +
       (fs.length ? '<div class="section">File</div><div class="grid">' + fs.map(function(f){ return fileCard(f, true); }).join('') + '</div>' : '') +
@@ -215,7 +234,7 @@ function render(){
     var files = filesOf(p.id).sort(function(a,b){ return (b.caricato||'').localeCompare(a.caricato||''); });
     m.innerHTML = '<button class="back" onclick="goHome()">← Tutti i progetti</button>' +
       '<h1>' + esc(p.nome) + '</h1>' + (p.descrizione ? '<p class="sub">' + esc(p.descrizione) + '</p>' : '<p class="sub">' + files.length + ' file</p>') +
-      (isAdmin() ? '<div class="bar"><button class="btn acc" onclick="openUpload(\'' + esc(p.id) + '\')">+ Carica file qui</button>' +
+      (isAdmin() ? '<div class="bar"><button class="btn acc" onclick="openUpload(\'' + esc(p.id) + '\')">+ Aggiungi qui</button>' +
         '<button class="btn ghost" onclick="openProject(\'' + esc(p.id) + '\')">Modifica</button>' +
         '<button class="btn danger" onclick="removeProject(\'' + esc(p.id) + '\')">Elimina progetto</button></div>' : '') +
       (files.length ? '<div class="grid" style="margin-top:16px">' + files.map(function(f){ return fileCard(f, false); }).join('') + '</div>'
@@ -237,6 +256,7 @@ function openViewer(id){
   var f = null; for(var i=0;i<cat.file.length;i++) if(cat.file[i].id===id) f = cat.file[i];
   if(!f) return;
   var url = fileUrl(f);
+  if(f.tipo === 'link'){ window.open(url, '_blank', 'noopener'); return; }
   var content = f.tipo === 'image'
     ? '<img src="' + esc(url) + '" alt="' + esc(f.titolo) + '">'
     : '<iframe src="' + esc(url) + '"></iframe>';
@@ -277,6 +297,10 @@ function openProject(id){
   openModal('<h2>' + (p ? 'Modifica progetto' : 'Nuovo progetto') + '</h2>' +
     '<label>Nome</label><input id="p_nome" value="' + esc(p ? p.nome : '') + '">' +
     '<label>Descrizione (facoltativa)</label><textarea id="p_desc" rows="3">' + esc(p ? p.descrizione || '' : '') + '</textarea>' +
+    '<label>Immagine di copertina (facoltativa)</label>' +
+    (p && p.copertina ? '<div class="cov"><img src="' + esc(rawUrl(p.copertina)) + '" alt=""><label style="margin:0;color:var(--ink)"><input type="checkbox" id="p_rm" style="width:auto"> Rimuovi copertina</label></div>' : '') +
+    '<input id="p_cov" type="file" accept="image/jpeg,image/png,image/webp">' +
+    '<p class="hint">Se non scegli una copertina si usa la prima immagine del progetto.</p>' +
     '<div class="row"><button class="btn ghost" onclick="closeModal()">Annulla</button><button class="btn" id="p_ok" onclick="saveProject(\'' + (p ? esc(p.id) : '') + '\')">Salva</button></div>');
   setTimeout(function(){ $('p_nome').focus(); }, 50);
 }
@@ -284,14 +308,30 @@ function saveProject(id){
   var nome = $('p_nome').value.trim(), desc = $('p_desc').value.trim();
   if(!nome) return toast('Dai un nome al progetto');
   $('p_ok').disabled = true;
-  var newId = null;
-  if(id){ var p = projectById(id); p.nome = nome; p.descrizione = desc; }
+  var newId = null, p;
+  if(id){ p = projectById(id); p.nome = nome; p.descrizione = desc; }
   else {
     newId = slug(nome); var base = newId, n = 2;
     while(projectById(newId)) newId = base + '-' + (n++);
-    cat.progetti.push({id: newId, nome: nome, descrizione: desc, creato: new Date().toISOString()});
+    p = {id: newId, nome: nome, descrizione: desc, creato: new Date().toISOString()};
+    cat.progetti.push(p);
   }
-  saveCatalog((id ? 'Modifica' : 'Nuovo') + ' progetto: ' + nome).then(function(){
+  var covFile = $('p_cov').files && $('p_cov').files[0];
+  var rm = $('p_rm') && $('p_rm').checked;
+  var oldCov = p.copertina;
+  var chain = Promise.resolve();
+  if(covFile || rm){
+    if(oldCov) chain = chain.then(function(){ return deleteFile(oldCov, 'Rimuovi copertina'); }).then(function(){ delete p.copertina; });
+    if(covFile){
+      toast('Carico la copertina…');
+      var ext = (covFile.name.match(/\.[a-z0-9]+$/i) || ['.jpg'])[0].toLowerCase();
+      var cpath = 'files/' + p.id + '/copertina-' + Date.now() + ext;
+      chain = chain.then(function(){ return readB64(covFile); })
+        .then(function(b64){ return putFile(cpath, b64, 'Copertina ' + nome); })
+        .then(function(){ p.copertina = cpath; });
+    }
+  }
+  chain.then(function(){ return saveCatalog((id ? 'Modifica' : 'Nuovo') + ' progetto: ' + nome); }).then(function(){
     closeModal(); toast('Progetto salvato'); if(newId) current = newId; render();
   }).catch(function(e){ toast('Errore: ' + e.message); loadCatalog(); closeModal(); });
 }
@@ -300,7 +340,8 @@ function removeProject(id){
   if(!confirm('Eliminare "' + p.nome + '" e i suoi ' + fs.length + ' file?')) return;
   toast('Eliminazione in corso…');
   var chain = Promise.resolve();
-  fs.forEach(function(f){ chain = chain.then(function(){ return deleteFile(f.path, 'Elimina ' + f.nome); }); });
+  fs.forEach(function(f){ if(f.path) chain = chain.then(function(){ return deleteFile(f.path, 'Elimina ' + f.nome); }); });
+  if(p.copertina) chain = chain.then(function(){ return deleteFile(p.copertina, 'Elimina copertina'); });
   chain.then(function(){
     cat.file = cat.file.filter(function(f){ return f.progetto !== id; });
     cat.progetti = cat.progetti.filter(function(x){ return x.id !== id; });
@@ -311,24 +352,47 @@ function removeProject(id){
 function removeFile(id){
   var f = null; for(var i=0;i<cat.file.length;i++) if(cat.file[i].id===id) f = cat.file[i];
   if(!f || !confirm('Eliminare "' + f.titolo + '"?')) return;
-  deleteFile(f.path, 'Elimina ' + f.nome).then(function(){
+  (f.path ? deleteFile(f.path, 'Elimina ' + f.nome) : Promise.resolve()).then(function(){
     cat.file = cat.file.filter(function(x){ return x.id !== id; });
-    return saveCatalog('Rimuovi dal catalogo: ' + f.nome);
-  }).then(function(){ render(); toast('File eliminato'); })
+    return saveCatalog('Rimuovi dal catalogo: ' + (f.nome || f.titolo));
+  }).then(function(){ render(); toast('Elemento eliminato'); })
     .catch(function(e){ toast('Errore: ' + e.message); loadCatalog(); });
 }
 
 function openUpload(projId){
+  upMode = 'file';
   if(!cat.progetti.length){ toast('Crea prima un progetto'); return openProject(); }
   var opts = cat.progetti.map(function(p){ return '<option value="' + esc(p.id) + '"' + ((projId || current) === p.id ? ' selected' : '') + '>' + esc(p.nome) + '</option>'; }).join('');
-  openModal('<h2>Carica file</h2>' +
+  openModal('<h2>Aggiungi</h2>' +
+    '<div class="seg"><button id="m_file" class="on" onclick="setMode(\'file\')">📄 File</button><button id="m_link" onclick="setMode(\'link\')">🔗 Link</button></div>' +
     '<label>Progetto</label><select id="u_proj">' + opts + '</select>' +
-    '<label>File (PDF, JPEG, PNG — anche più di uno)</label><input id="u_files" type="file" multiple accept="application/pdf,image/jpeg,image/png,image/webp">' +
-    '<p class="hint">Consigliato sotto i 25 MB per file.</p>' +
-    '<label>Titolo (se carichi un solo file; altrimenti si usa il nome del file)</label><input id="u_title">' +
+    '<div id="w_file"><label>File (PDF, JPEG, PNG — anche più di uno)</label><input id="u_files" type="file" multiple accept="application/pdf,image/jpeg,image/png,image/webp">' +
+    '<p class="hint">Consigliato sotto i 25 MB per file.</p></div>' +
+    '<div id="w_link" style="display:none"><label>Indirizzo del link</label><input id="u_url" type="url" placeholder="https://…" autocapitalize="off" autocorrect="off">' +
+    '<p class="hint">Sito, video YouTube, cartella Drive, Pinterest…</p></div>' +
+    '<label id="l_title">Titolo (se carichi un solo file; altrimenti si usa il nome del file)</label><input id="u_title">' +
     '<label>Note (facoltative)</label><textarea id="u_note" rows="2"></textarea>' +
     '<div class="prog"><div id="u_bar"></div></div><p class="hint" id="u_status"></p>' +
     '<div class="row"><button class="btn ghost" onclick="closeModal()">Annulla</button><button class="btn acc" id="u_ok" onclick="doUpload()">Carica</button></div>');
+}
+var upMode = 'file';
+function setMode(m){
+  upMode = m;
+  $('m_file').className = m === 'file' ? 'on' : ''; $('m_link').className = m === 'link' ? 'on' : '';
+  $('w_file').style.display = m === 'file' ? '' : 'none'; $('w_link').style.display = m === 'link' ? '' : 'none';
+  $('l_title').textContent = m === 'link' ? 'Titolo' : 'Titolo (se carichi un solo file; altrimenti si usa il nome del file)';
+  $('u_ok').textContent = m === 'link' ? 'Aggiungi link' : 'Carica';
+}
+function addLink(){
+  var url = $('u_url').value.trim(), proj = $('u_proj').value, title = $('u_title').value.trim(), note = $('u_note').value.trim();
+  if(!/^https?:\/\//i.test(url)) url = 'https://' + url;
+  try { new URL(url); } catch(e){ return toast('Indirizzo non valido'); }
+  if(url === 'https://') return toast('Inserisci un link');
+  $('u_ok').disabled = true; $('u_status').textContent = 'Salvo il link…';
+  var item = {id: uid(), progetto: proj, titolo: title || domain(url), tipo: 'link', url: url, note: note, caricato: new Date().toISOString()};
+  cat.file.push(item);
+  saveCatalog('Aggiunto link: ' + item.titolo).then(function(){ closeModal(); current = proj; render(); toast('Link aggiunto'); })
+    .catch(function(e){ cat.file.pop(); $('u_status').textContent = 'Errore: ' + e.message; $('u_ok').disabled = false; });
 }
 function readB64(file){
   return new Promise(function(res, rej){
@@ -339,6 +403,7 @@ function readB64(file){
   });
 }
 function doUpload(){
+  if(upMode === 'link') return addLink();
   var files = Array.prototype.slice.call($('u_files').files || []);
   if(!files.length) return toast('Scegli almeno un file');
   var proj = $('u_proj').value, title = $('u_title').value.trim(), note = $('u_note').value.trim();

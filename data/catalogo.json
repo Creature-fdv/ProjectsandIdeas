@@ -13,6 +13,14 @@
       "descrizione": "Una collezione di semplici idee per creare oggetti unici con le tue mani.",
       "creato": "2026-12-11T17:29:06.630Z",
       "copertina": "files/riciclo/copertina-1797010146630.jpeg"
+    },
+    {
+      "id": "bookpad",
+      "nome": "BookPad",
+      "descrizione": "Riutilizza i tuoi iPad o tablet come lettore di libri in formato PDF",
+      "creato": "2026-12-11T18:15:13.177Z",
+      "parent": "vecchi-device",
+      "copertina": "files/bookpad/copertina-1797012913182.jpg"
     }
   ],
   "file": []

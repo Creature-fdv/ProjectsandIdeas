@@ -29,6 +29,14 @@
       "creato": "2026-12-11T18:18:49.503Z",
       "parent": "vecchi-device",
       "copertina": "files/oldphonedeck/copertina-1797013393448.jpg"
+    },
+    {
+      "id": "vintagepod",
+      "nome": "VintagePod",
+      "descrizione": "Ascolta la tua musica preferita utilizzando un vecchio smartphone con un estetica vintage",
+      "creato": "2026-12-11T18:24:59.237Z",
+      "parent": "vecchi-device",
+      "copertina": "files/vintagepod/copertina-1797013499238.jpg"
     }
   ],
   "file": [

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>CREATURE</title>
+<meta name="theme-color" content="#004F49">
+<meta name="apple-mobile-web-app-title" content="CREATURE">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="img/icona-180.png">
+<link rel="icon" type="image/png" href="img/icona-192.png">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--dark:#004F49;--light:#BAFBC1;--bg:#F1FAF2;--card:#fff;--ink:#0E2B28;--mute:#5E7471;--line:#D5E9D8;--acc:#004F49;--acc2:#2F8F6B;--r:16px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+.hero{background:var(--dark);padding:calc(18px + env(safe-area-inset-top)) 20px 18px;text-align:center;cursor:pointer}
+.hero img{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
+.church{background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 16px}
+.church span{font-size:9px;font-weight:300;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.church img{height:26px;width:auto;opacity:.85}
+header{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 22px;background:rgba(241,250,242,.95);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#q{flex:1;min-width:160px;max-width:480px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+#adminBar{display:flex;gap:8px;margin-left:auto}
+main{max-width:1200px;margin:0 auto;padding:24px 22px 60px}
+.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.danger{background:transparent;color:#b3261e;border-color:#b3261e}
+.btn.acc{background:var(--light);border-color:var(--dark);color:var(--dark);font-weight:600}
+.btn{background:var(--dark);border-color:var(--dark)}
+.btn.ghost{background:transparent;color:var(--dark)}
+.btn:disabled{opacity:.5;cursor:default}
+.tag{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--ink);color:#fff}
+.tag.pdf{background:var(--dark)} .tag.img{background:var(--light);color:var(--dark)}
+h1{font-size:30px;font-weight:800;color:var(--dark);margin:6px 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s;position:relative}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.thumb{height:160px;background:#E3F3E5;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb .big{font-size:72px;font-weight:900;color:var(--light)}
+.pdfico{width:70px;height:88px;background:#fff;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.15);display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;font-weight:700;color:var(--dark);position:relative}
+.pdfico:before{content:"";position:absolute;top:0;right:0;border-width:0 18px 18px 0;border-style:solid;border-color:#E3F3E5 #E3F3E5 #cfe3d2 #cfe3d2}
+.body{padding:12px 14px 14px}
+.body b{display:block;font-size:16px;margin-bottom:3px;word-break:break-word}
+.meta{font-size:12px;color:var(--mute)}
+.x{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.92);border:0;border-radius:50%;width:30px;height:30px;cursor:pointer;color:#b3261e;font-size:16px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.back{background:none;border:0;color:var(--mute);cursor:pointer;padding:0;margin-bottom:6px}
+.empty{text-align:center;color:var(--mute);padding:60px 20px;border:2px dashed var(--line);border-radius:var(--r)}
+.section{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--mute);margin:28px 0 12px}
+.modal{position:fixed;inset:0;background:rgba(0,40,36,.7);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modal.hidden{display:none}
+.box{background:var(--card);border-radius:18px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:22px}
+.box.wide{max-width:1100px;padding:14px}
+.box h2{color:var(--dark);margin:0 0 14px}
+label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
+.box input,.box select,.box textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
+.hint{font-size:12px;color:var(--mute);margin-top:6px}
+.viewer img{max-width:100%;max-height:78vh;display:block;margin:0 auto;border-radius:8px}
+.viewer iframe{width:100%;height:78vh;border:0;border-radius:8px;background:#fff}
+.vhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.vhead b{flex:1;font-size:17px}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:12px}
+.prog div{height:100%;background:var(--dark);width:0;transition:width .2s}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}
+#toast.on{opacity:1}
+footer{text-align:center;padding:20px;color:var(--mute);font-size:12px}
+footer button{background:none;border:0;color:var(--mute);cursor:pointer}
+</style>
+</head>
+<body>
+<div class="hero" onclick="goHome()"><img src="img/intestazione.jpg" alt="CREATURE"></div>
+<div class="church"><span>un progetto di</span><img src="img/fiume-di-vita.png" alt="Chiesa Fiume di Vita"></div>
+<header>
+  <input id="q" type="search" placeholder="Cerca progetti e file…" oninput="render()">
+  <div id="adminBar"></div>
+</header>
+<main id="main"><div class="empty">Caricamento…</div></main>
+<footer>CREATURE · Chiesa Fiume di Vita<br><button onclick="openSettings()">🔒 Area admin</button></footer>
+<div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()"><div class="box" id="box"></div></div>
+<div id="toast"></div>
+
+<script>
+var CATALOG_PATH = 'data/catalogo.json';
+var cat = {progetti: [], file: []};
+var cfg = loadCfg();
+var current = null; // id progetto aperto
+
+/* ---------- utilità ---------- */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function toast(t){ var e = $('toast'); e.textContent = t; e.className = 'on'; clearTimeout(e._t); e._t = setTimeout(function(){ e.className = ''; }, 2600); }
+function slug(s){ return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40) || 'progetto'; }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+function fmtSize(b){ if(!b) return ''; return b > 1048576 ? (b/1048576).toFixed(1)+' MB' : Math.max(1, Math.round(b/1024))+' KB'; }
+function fmtDate(d){ try { return new Date(d).toLocaleDateString('it-IT'); } catch(e){ return ''; } }
+function loadCfg(){ try { return JSON.parse(localStorage.getItem('creature_cfg')) || null; } catch(e){ return null; } }
+function saveCfg(c){ try { if(c) localStorage.setItem('creature_cfg', JSON.stringify(c)); else localStorage.removeItem('creature_cfg'); } catch(e){} cfg = c; }
+function isAdmin(){ return !!(cfg && cfg.token && cfg.owner && cfg.repo); }
+function b64encodeText(str){ return btoa(unescape(encodeURIComponent(str))); }
+function b64decodeText(b64){ return decodeURIComponent(escape(atob(b64.replace(/\n/g,'')))); }
+function projectById(id){ for(var i=0;i<cat.progetti.length;i++) if(cat.progetti[i].id===id) return cat.progetti[i]; return null; }
+function filesOf(id){ return cat.file.filter(function(f){ return f.progetto === id; }); }
+
+/* ---------- GitHub API (solo admin) ---------- */
+function api(path, method, body){
+  var url = 'https://api.github.com/repos/' + cfg.owner + '/' + cfg.repo + '/contents/' + path.split('/').map(encodeURIComponent).join('/');
+  if(!method || method === 'GET') url += '?ref=' + encodeURIComponent(cfg.branch || 'main');
+  return fetch(url, {
+    method: method || 'GET',
+    headers: {'Authorization': 'Bearer ' + cfg.token, 'Accept': 'application/vnd.github+json'},
+    body: body ? JSON.stringify(body) : undefined
+  }).then(function(r){
+    if(r.status === 404 && (!method || method === 'GET')) return null;
+    return r.json().then(function(j){
+      if(!r.ok) throw new Error((j && j.message) || ('Errore ' + r.status));
+      return j;
+    });
+  });
+}
+function getSha(path){ return api(path).then(function(j){ return j ? j.sha : undefined; }); }
+function putFile(path, b64, message){
+  return getSha(path).then(function(sha){
+    var body = {message: message, content: b64, branch: cfg.branch || 'main'};
+    if(sha) body.sha = sha;
+    return api(path, 'PUT', body);
+  });
+}
+function deleteFile(path, message){
+  return getSha(path).then(function(sha){
+    if(!sha) return null;
+    return api(path, 'DELETE', {message: message, sha: sha, branch: cfg.branch || 'main'});
+  });
+}
+function saveCatalog(msg){
+  return putFile(CATALOG_PATH, b64encodeText(JSON.stringify(cat, null, 2)), msg || 'Aggiorna catalogo');
+}
+
+/* ---------- caricamento catalogo ---------- */
+function loadCatalog(){
+  var p;
+  if(isAdmin()){
+    // l'admin legge direttamente dal repository: vede subito le modifiche
+    p = api(CATALOG_PATH).then(function(j){ return j && j.content ? JSON.parse(b64decodeText(j.content)) : {progetti:[], file:[]}; });
+  } else {
+    p = fetch(CATALOG_PATH + '?t=' + Date.now()).then(function(r){ if(!r.ok) throw new Error('catalogo non trovato'); return r.json(); });
+  }
+  return p.then(function(data){
+    cat = {progetti: data.progetti || [], file: data.file || []};
+    render();
+  }).catch(function(e){
+    $('main').innerHTML = '<div class="empty">Impossibile caricare il catalogo.<br><small>' + esc(e.message) + '</small></div>';
+  });
+}
+function fileUrl(f){
+  if(isAdmin()) return 'https://raw.githubusercontent.com/' + cfg.owner + '/' + cfg.repo + '/' + (cfg.branch || 'main') + '/' + f.path.split('/').map(encodeURIComponent).join('/');
+  return f.path.split('/').map(encodeURIComponent).join('/');
+}
+
+/* ---------- rendering ---------- */
+function renderAdminBar(){
+  $('adminBar').innerHTML = isAdmin()
+    ? '<button class="btn acc" onclick="openUpload()">+ Carica file</button><button class="btn ghost" onclick="openProject()">+ Progetto</button>'
+    : '';
+}
+function goHome(){ current = null; $('q').value = ''; render(); window.scrollTo(0,0); }
+function openProjectView(id){ current = id; $('q').value = ''; render(); window.scrollTo(0,0); }
+
+function projectCard(p){
+  var fs = filesOf(p.id);
+  var cover = null;
+  for(var i=0;i<fs.length;i++) if(fs[i].tipo === 'image'){ cover = fs[i]; break; }
+    var th = cover
+    ? '<img loading="lazy" src="' + esc(fileUrl(cover)) + '" alt="">'
+    : '<div class="big">' + esc(p.nome.charAt(0).toUpperCase()) + '</div>';
+  return '<div class="card" onclick="openProjectView(\'' + esc(p.id) + '\')">' +
+    '<div class="thumb" style="' + (cover ? '' : 'background:var(--dark)') + '">' + th + '</div>' +
+    '<div class="body"><b>' + esc(p.nome) + '</b><div class="meta">' + fs.length + ' file' + (p.descrizione ? ' · ' + esc(p.descrizione) : '') + '</div></div></div>';
+}
+function fileCard(f, showProject){
+  var th = f.tipo === 'image'
+    ? '<img loading="lazy" src="' + esc(fileUrl(f)) + '" alt="">'
+    : '<div class="pdfico">PDF</div>';
+  var pr = showProject ? projectById(f.progetto) : null;
+  return '<div class="card" onclick="openViewer(\'' + esc(f.id) + '\')">' +
+    (isAdmin() ? '<button class="x" title="Elimina" onclick="event.stopPropagation();removeFile(\'' + esc(f.id) + '\')">✕</button>' : '') +
+    '<div class="thumb">' + th + '</div>' +
+    '<div class="body"><span class="tag ' + (f.tipo === 'pdf' ? 'pdf' : 'img') + '">' + (f.tipo === 'pdf' ? 'PDF' : 'Immagine') + '</span> ' +
+    '<b style="margin-top:6px">' + esc(f.titolo) + '</b>' +
+    '<div class="meta">' + (pr ? esc(pr.nome) + ' · ' : '') + fmtDate(f.caricato) + (f.dimensione ? ' · ' + fmtSize(f.dimensione) : '') + '</div>' +
+    (f.note ? '<div class="meta" style="margin-top:4px">' + esc(f.note) + '</div>' : '') +
+    '</div></div>';
+}
+function render(){
+  renderAdminBar();
+  var q = $('q').value.trim().toLowerCase();
+  var m = $('main');
+  if(q){
+    var ps = cat.progetti.filter(function(p){ return (p.nome + ' ' + (p.descrizione||'')).toLowerCase().indexOf(q) >= 0; });
+    var fs = cat.file.filter(function(f){ return (f.titolo + ' ' + (f.note||'') + ' ' + f.nome).toLowerCase().indexOf(q) >= 0; });
+    m.innerHTML = '<h1>Risultati</h1><p class="sub">“' + esc(q) + '”</p>' +
+      (ps.length ? '<div class="section">Progetti</div><div class="grid">' + ps.map(projectCard).join('') + '</div>' : '') +
+      (fs.length ? '<div class="section">File</div><div class="grid">' + fs.map(function(f){ return fileCard(f, true); }).join('') + '</div>' : '') +
+      (!ps.length && !fs.length ? '<div class="empty">Nessun risultato.</div>' : '');
+    return;
+  }
+  if(current){
+    var p = projectById(current);
+    if(!p){ current = null; return render(); }
+    var files = filesOf(p.id).sort(function(a,b){ return (b.caricato||'').localeCompare(a.caricato||''); });
+    m.innerHTML = '<button class="back" onclick="goHome()">← Tutti i progetti</button>' +
+      '<h1>' + esc(p.nome) + '</h1>' + (p.descrizione ? '<p class="sub">' + esc(p.descrizione) + '</p>' : '<p class="sub">' + files.length + ' file</p>') +
+      (isAdmin() ? '<div class="bar"><button class="btn acc" onclick="openUpload(\'' + esc(p.id) + '\')">+ Carica file qui</button>' +
+        '<button class="btn ghost" onclick="openProject(\'' + esc(p.id) + '\')">Modifica</button>' +
+        '<button class="btn danger" onclick="removeProject(\'' + esc(p.id) + '\')">Elimina progetto</button></div>' : '') +
+      (files.length ? '<div class="grid" style="margin-top:16px">' + files.map(function(f){ return fileCard(f, false); }).join('') + '</div>'
+                    : '<div class="empty" style="margin-top:16px">Ancora nessun file in questo progetto.</div>');
+    return;
+  }
+  var list = cat.progetti.slice().sort(function(a,b){ return a.nome.localeCompare(b.nome, 'it'); });
+  m.innerHTML = '<h1>Progetti</h1><p class="sub">' + list.length + ' progetti · ' + cat.file.length + ' file</p>' +
+    (list.length ? '<div class="grid">' + list.map(projectCard).join('') + '</div>'
+                 : '<div class="empty">Nessun progetto ancora.' + (isAdmin() ? '<br><br><button class="btn" onclick="openProject()">Crea il primo progetto</button>' : '') + '</div>');
+}
+
+/* ---------- modali ---------- */
+function openModal(html, wide){ $('box').className = 'box' + (wide ? ' wide' : ''); $('box').innerHTML = html; $('modal').className = 'modal'; }
+function closeModal(){ $('modal').className = 'modal hidden'; $('box').innerHTML = ''; }
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+function openViewer(id){
+  var f = null; for(var i=0;i<cat.file.length;i++) if(cat.file[i].id===id) f = cat.file[i];
+  if(!f) return;
+  var url = fileUrl(f);
+  var content = f.tipo === 'image'
+    ? '<img src="' + esc(url) + '" alt="' + esc(f.titolo) + '">'
+    : '<iframe src="' + esc(url) + '"></iframe>';
+  openModal('<div class="viewer"><div class="vhead"><b>' + esc(f.titolo) + '</b>' +
+    '<a class="btn ghost" href="' + esc(url) + '" target="_blank" rel="noopener">Apri</a>' +
+    '<a class="btn ghost" href="' + esc(url) + '" download="' + esc(f.nome) + '">Scarica</a>' +
+    '<button class="btn" onclick="closeModal()">Chiudi</button></div>' +
+    (f.note ? '<p class="sub">' + esc(f.note) + '</p>' : '') + content + '</div>', true);
+}
+
+function openSettings(){
+  var c = cfg || {owner:'', repo:'', branch:'main', token:''};
+  openModal('<h2>Area admin</h2>' +
+    '<p class="hint">Questi dati restano solo in questo browser. Senza il token nessuno può modificare il sito.</p>' +
+    '<label>Utente GitHub</label><input id="s_owner" value="' + esc(c.owner) + '" autocapitalize="off" autocorrect="off">' +
+    '<label>Nome repository</label><input id="s_repo" value="' + esc(c.repo) + '" placeholder="creature" autocapitalize="off" autocorrect="off">' +
+    '<label>Branch</label><input id="s_branch" value="' + esc(c.branch || 'main') + '" autocapitalize="off">' +
+    '<label>Token GitHub (fine-grained, permesso Contents: Read and write)</label><input id="s_token" type="password" value="' + esc(c.token) + '" autocomplete="off">' +
+    '<div class="row">' + (isAdmin() ? '<button class="btn danger" onclick="logout()">Esci</button>' : '') +
+    '<button class="btn ghost" onclick="closeModal()">Annulla</button><button class="btn" id="s_ok" onclick="login()">Entra</button></div>');
+}
+function login(){
+  var c = {owner: $('s_owner').value.trim(), repo: $('s_repo').value.trim(), branch: $('s_branch').value.trim() || 'main', token: $('s_token').value.trim()};
+  if(!c.owner || !c.repo || !c.token) return toast('Compila tutti i campi');
+  $('s_ok').disabled = true;
+  fetch('https://api.github.com/repos/' + c.owner + '/' + c.repo, {headers: {'Authorization': 'Bearer ' + c.token}})
+    .then(function(r){ return r.json().then(function(j){ return {ok: r.ok, j: j}; }); })
+    .then(function(res){
+      if(!res.ok) throw new Error(res.j.message || 'accesso negato');
+      if(!res.j.permissions || !res.j.permissions.push) throw new Error('il token non ha permesso di scrittura');
+      saveCfg(c); closeModal(); toast('Modalità admin attiva'); loadCatalog();
+    }).catch(function(e){ toast('Errore: ' + e.message); $('s_ok').disabled = false; });
+}
+function logout(){ saveCfg(null); closeModal(); toast('Uscito dall\'area admin'); loadCatalog(); }
+
+function openProject(id){
+  var p = id ? projectById(id) : null;
+  openModal('<h2>' + (p ? 'Modifica progetto' : 'Nuovo progetto') + '</h2>' +
+    '<label>Nome</label><input id="p_nome" value="' + esc(p ? p.nome : '') + '">' +
+    '<label>Descrizione (facoltativa)</label><textarea id="p_desc" rows="3">' + esc(p ? p.descrizione || '' : '') + '</textarea>' +
+    '<div class="row"><button class="btn ghost" onclick="closeModal()">Annulla</button><button class="btn" id="p_ok" onclick="saveProject(\'' + (p ? esc(p.id) : '') + '\')">Salva</button></div>');
+  setTimeout(function(){ $('p_nome').focus(); }, 50);
+}
+function saveProject(id){
+  var nome = $('p_nome').value.trim(), desc = $('p_desc').value.trim();
+  if(!nome) return toast('Dai un nome al progetto');
+  $('p_ok').disabled = true;
+  var newId = null;
+  if(id){ var p = projectById(id); p.nome = nome; p.descrizione = desc; }
+  else {
+    newId = slug(nome); var base = newId, n = 2;
+    while(projectById(newId)) newId = base + '-' + (n++);
+    cat.progetti.push({id: newId, nome: nome, descrizione: desc, creato: new Date().toISOString()});
+  }
+  saveCatalog((id ? 'Modifica' : 'Nuovo') + ' progetto: ' + nome).then(function(){
+    closeModal(); toast('Progetto salvato'); if(newId) current = newId; render();
+  }).catch(function(e){ toast('Errore: ' + e.message); loadCatalog(); closeModal(); });
+}
+function removeProject(id){
+  var p = projectById(id), fs = filesOf(id);
+  if(!confirm('Eliminare "' + p.nome + '" e i suoi ' + fs.length + ' file?')) return;
+  toast('Eliminazione in corso…');
+  var chain = Promise.resolve();
+  fs.forEach(function(f){ chain = chain.then(function(){ return deleteFile(f.path, 'Elimina ' + f.nome); }); });
+  chain.then(function(){
+    cat.file = cat.file.filter(function(f){ return f.progetto !== id; });
+    cat.progetti = cat.progetti.filter(function(x){ return x.id !== id; });
+    return saveCatalog('Elimina progetto: ' + p.nome);
+  }).then(function(){ current = null; render(); toast('Progetto eliminato'); })
+    .catch(function(e){ toast('Errore: ' + e.message); loadCatalog(); });
+}
+function removeFile(id){
+  var f = null; for(var i=0;i<cat.file.length;i++) if(cat.file[i].id===id) f = cat.file[i];
+  if(!f || !confirm('Eliminare "' + f.titolo + '"?')) return;
+  deleteFile(f.path, 'Elimina ' + f.nome).then(function(){
+    cat.file = cat.file.filter(function(x){ return x.id !== id; });
+    return saveCatalog('Rimuovi dal catalogo: ' + f.nome);
+  }).then(function(){ render(); toast('File eliminato'); })
+    .catch(function(e){ toast('Errore: ' + e.message); loadCatalog(); });
+}
+
+function openUpload(projId){
+  if(!cat.progetti.length){ toast('Crea prima un progetto'); return openProject(); }
+  var opts = cat.progetti.map(function(p){ return '<option value="' + esc(p.id) + '"' + ((projId || current) === p.id ? ' selected' : '') + '>' + esc(p.nome) + '</option>'; }).join('');
+  openModal('<h2>Carica file</h2>' +
+    '<label>Progetto</label><select id="u_proj">' + opts + '</select>' +
+    '<label>File (PDF, JPEG, PNG — anche più di uno)</label><input id="u_files" type="file" multiple accept="application/pdf,image/jpeg,image/png,image/webp">' +
+    '<p class="hint">Consigliato sotto i 25 MB per file.</p>' +
+    '<label>Titolo (se carichi un solo file; altrimenti si usa il nome del file)</label><input id="u_title">' +
+    '<label>Note (facoltative)</label><textarea id="u_note" rows="2"></textarea>' +
+    '<div class="prog"><div id="u_bar"></div></div><p class="hint" id="u_status"></p>' +
+    '<div class="row"><button class="btn ghost" onclick="closeModal()">Annulla</button><button class="btn acc" id="u_ok" onclick="doUpload()">Carica</button></div>');
+}
+function readB64(file){
+  return new Promise(function(res, rej){
+    var r = new FileReader();
+    r.onload = function(){ res(String(r.result).split(',')[1]); };
+    r.onerror = function(){ rej(new Error('lettura file non riuscita')); };
+    r.readAsDataURL(file);
+  });
+}
+function doUpload(){
+  var files = Array.prototype.slice.call($('u_files').files || []);
+  if(!files.length) return toast('Scegli almeno un file');
+  var proj = $('u_proj').value, title = $('u_title').value.trim(), note = $('u_note').value.trim();
+  $('u_ok').disabled = true;
+  var done = 0, added = [];
+  var chain = Promise.resolve();
+  files.forEach(function(file){
+    chain = chain.then(function(){
+      $('u_status').textContent = 'Carico ' + file.name + ' (' + (done+1) + '/' + files.length + ')…';
+      var isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+      var dot = file.name.lastIndexOf('.');
+      var ext = dot > 0 ? file.name.slice(dot).toLowerCase() : (isPdf ? '.pdf' : '.jpg');
+      var baseName = dot > 0 ? file.name.slice(0, dot) : file.name;
+      var path = 'files/' + proj + '/' + Date.now() + '-' + slug(baseName) + ext;
+      return readB64(file).then(function(b64){
+        return putFile(path, b64, 'Carica ' + file.name);
+      }).then(function(){
+        added.push({id: uid(), progetto: proj, titolo: (files.length === 1 && title) ? title : baseName, nome: file.name,
+          path: path, tipo: isPdf ? 'pdf' : 'image', dimensione: file.size, note: note, caricato: new Date().toISOString()});
+        done++; $('u_bar').style.width = Math.round(done / files.length * 100) + '%';
+      });
+    });
+  });
+  chain.then(function(){
+    $('u_status').textContent = 'Aggiorno il catalogo…';
+    cat.file = cat.file.concat(added);
+    return saveCatalog('Aggiunti ' + added.length + ' file');
+  }).then(function(){
+    closeModal(); current = proj; render(); toast(added.length + ' file caricati');
+  }).catch(function(e){
+    $('u_status').textContent = 'Errore: ' + e.message; $('u_ok').disabled = false;
+    if(added.length){ cat.file = cat.file.filter(function(f){ return added.indexOf(f) < 0; }).concat(added); saveCatalog('Aggiunti file (parziale)').then(render); }
+  });
+}
+
+loadCatalog();
+</script>
+</body>
+</html>

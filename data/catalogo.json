@@ -18,6 +18,72 @@
       "dimensione": 2480603,
       "note": "",
       "caricato": "2026-12-11T16:59:59.526Z"
+    },
+    {
+      "id": "mxj8mcrmazj7",
+      "progetto": "pouff",
+      "titolo": "4f563c75-2bde-4d20-95c7-06fb9966cec8",
+      "nome": "4f563c75-2bde-4d20-95c7-06fb9966cec8.jpeg",
+      "path": "files/pouff/1797008760458-4f563c75-2bde-4d20-95c7-06fb9966cec8.jpeg",
+      "tipo": "image",
+      "dimensione": 138787,
+      "note": "",
+      "caricato": "2026-12-11T17:06:04.451Z"
+    },
+    {
+      "id": "mxj8mf9so6x2",
+      "progetto": "pouff",
+      "titolo": "2438063f-fe06-4fec-8242-4937a5f3214f",
+      "nome": "2438063f-fe06-4fec-8242-4937a5f3214f.jpeg",
+      "path": "files/pouff/1797008764453-2438063f-fe06-4fec-8242-4937a5f3214f.jpeg",
+      "tipo": "image",
+      "dimensione": 202848,
+      "note": "",
+      "caricato": "2026-12-11T17:06:07.696Z"
+    },
+    {
+      "id": "mxj8mhxxgvb4",
+      "progetto": "pouff",
+      "titolo": "014648e9-3ec3-4291-95f7-6e5ab181d809",
+      "nome": "014648e9-3ec3-4291-95f7-6e5ab181d809.jpeg",
+      "path": "files/pouff/1797008767696-014648e9-3ec3-4291-95f7-6e5ab181d809.jpeg",
+      "tipo": "image",
+      "dimensione": 147856,
+      "note": "",
+      "caricato": "2026-12-11T17:06:11.158Z"
+    },
+    {
+      "id": "mxj8mkd4mtl9",
+      "progetto": "pouff",
+      "titolo": "9362cb95-4e85-4955-9a7d-191516f54d99",
+      "nome": "9362cb95-4e85-4955-9a7d-191516f54d99.jpeg",
+      "path": "files/pouff/1797008771158-9362cb95-4e85-4955-9a7d-191516f54d99.jpeg",
+      "tipo": "image",
+      "dimensione": 205242,
+      "note": "",
+      "caricato": "2026-12-11T17:06:14.296Z"
+    },
+    {
+      "id": "mxj8mmt96k6n",
+      "progetto": "pouff",
+      "titolo": "644ffb14-cd63-4b40-90e7-3b3ba8c0d7f0",
+      "nome": "644ffb14-cd63-4b40-90e7-3b3ba8c0d7f0.jpeg",
+      "path": "files/pouff/1797008774297-644ffb14-cd63-4b40-90e7-3b3ba8c0d7f0.jpeg",
+      "tipo": "image",
+      "dimensione": 236503,
+      "note": "",
+      "caricato": "2026-12-11T17:06:17.470Z"
+    },
+    {
+      "id": "mxj8mp7nptub",
+      "progetto": "pouff",
+      "titolo": "a0399cd2-4792-47ba-b957-f1c868fa479a",
+      "nome": "a0399cd2-4792-47ba-b957-f1c868fa479a.jpeg",
+      "path": "files/pouff/1797008777470-a0399cd2-4792-47ba-b957-f1c868fa479a.jpeg",
+      "tipo": "image",
+      "dimensione": 206042,
+      "note": "",
+      "caricato": "2026-12-11T17:06:20.579Z"
     }
   ]
 }

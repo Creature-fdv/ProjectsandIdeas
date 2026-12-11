@@ -237,9 +237,10 @@ function fileCard(f, showProject){
   if(f.tipo === 'image') th = '<img loading="lazy" src="' + esc(fileUrl(f)) + '" alt="">';
   else if(yt) th = '<img loading="lazy" src="https://img.youtube.com/vi/' + yt + '/hqdefault.jpg" alt="">';
   else if(f.tipo === 'link') th = '<div class="linkico"><i>🔗</i>' + esc(domain(f.url)) + '</div>';
+  else if(f.tipo === 'zip') th = '<div class="pdfico">ZIP</div>';
   else th = '<div class="pdfico">PDF</div>';
-  var tagCls = f.tipo === 'pdf' ? 'pdf' : f.tipo === 'link' ? 'link' : 'img';
-  var tagTxt = f.tipo === 'pdf' ? 'PDF' : f.tipo === 'link' ? (yt ? 'Video' : 'Link') : 'Foto';
+  var tagCls = f.tipo === 'pdf' || f.tipo === 'zip' ? 'pdf' : f.tipo === 'link' ? 'link' : 'img';
+  var tagTxt = f.tipo === 'zip' ? 'ZIP' : f.tipo === 'pdf' ? 'PDF' : f.tipo === 'link' ? (yt ? 'Video' : 'Link') : 'Foto';
   var pr = showProject ? projectById(f.progetto) : null;
   return '<div class="card" onclick="openViewer(\'' + esc(f.id) + '\')">' +
     (isAdmin() ? '<button class="x e" title="Modifica" onclick="event.stopPropagation();openEditFile(\'' + esc(f.id) + '\')">✎</button>' +
@@ -307,9 +308,11 @@ function openViewer(id){
   if(f.tipo === 'link'){ window.open(url, '_blank', 'noopener'); return; }
   var content = f.tipo === 'image'
     ? '<img src="' + esc(url) + '" alt="' + esc(f.titolo) + '">'
+    : f.tipo === 'zip'
+    ? '<div class="empty" style="padding:40px 20px"><div class="pdfico" style="margin:0 auto 16px">ZIP</div>Archivio compresso' + (f.dimensione ? ' · ' + fmtSize(f.dimensione) : '') + '<br><br><a class="btn acc" href="' + esc(url) + '" download="' + esc(f.nome || f.titolo) + '">Scarica lo ZIP</a></div>'
     : '<div class="pdfv" id="pdfv"><p class="hint">Apro il PDF…</p></div>';
   openModal('<div class="viewer"><div class="vhead"><b>' + esc(f.titolo) + '</b>' +
-    '<a class="btn ghost" href="' + esc(url) + '" target="_blank" rel="noopener">Apri</a>' +
+    (f.tipo === 'zip' ? '' : '<a class="btn ghost" href="' + esc(url) + '" target="_blank" rel="noopener">Apri</a>') +
     '<a class="btn ghost" href="' + esc(url) + '" download="' + esc(f.nome || f.titolo) + '">Scarica</a>' +
     '<button class="btn" onclick="closeModal()">Chiudi</button></div>' +
     (f.note ? '<p class="sub">' + esc(f.note) + '</p>' : '') + content + '</div>', true);
@@ -491,7 +494,7 @@ function openUpload(projId){
   openModal('<h2>Aggiungi</h2>' +
     '<div class="seg"><button id="m_file" class="on" onclick="setMode(\'file\')">📄 File</button><button id="m_link" onclick="setMode(\'link\')">🔗 Link</button></div>' +
     '<label>Dove</label><select id="u_proj">' + destOptions(projId || current) + '</select>' +
-    '<div id="w_file"><label>File (PDF, JPEG, PNG — anche più di uno)</label><input id="u_files" type="file" multiple accept="application/pdf,image/jpeg,image/png,image/webp" onchange="listFiles()">' +
+    '<div id="w_file"><label>File (PDF, JPEG, PNG, ZIP — anche più di uno)</label><input id="u_files" type="file" multiple accept="application/pdf,image/jpeg,image/png,image/webp,.zip,application/zip,application/x-zip-compressed" onchange="listFiles()">' +
     '<p class="hint">Consigliato sotto i 25 MB per file.</p><div id="u_list"></div></div>' +
     '<div id="w_link" style="display:none"><label>Indirizzo del link</label><input id="u_url" type="url" placeholder="https://…" autocapitalize="off" autocorrect="off">' +
     '<p class="hint">Sito, video YouTube, cartella Drive, Pinterest…</p>' +
@@ -544,6 +547,7 @@ function doUpload(){
     chain = chain.then(function(){
       $('u_status').textContent = 'Carico ' + file.name + ' (' + (done+1) + '/' + files.length + ')…';
       var isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+      var isZip = /zip/i.test(file.type) || /\.zip$/i.test(file.name);
       var dot = file.name.lastIndexOf('.');
       var ext = dot > 0 ? file.name.slice(dot).toLowerCase() : (isPdf ? '.pdf' : '.jpg');
       var title = names[idx] || baseName(file.name);
@@ -552,7 +556,7 @@ function doUpload(){
         return putFile(path, b64, 'Carica ' + title);
       }).then(function(){
         added.push({id: uid(), progetto: proj, titolo: title, nome: slug(title) + ext,
-          path: path, tipo: isPdf ? 'pdf' : 'image', dimensione: file.size, note: note, caricato: new Date().toISOString()});
+          path: path, tipo: isPdf ? 'pdf' : isZip ? 'zip' : 'image', dimensione: file.size, note: note, caricato: new Date().toISOString()});
         done++; $('u_bar').style.width = Math.round(done / files.length * 100) + '%';
       });
     });

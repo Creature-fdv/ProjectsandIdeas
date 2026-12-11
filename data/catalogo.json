@@ -23,5 +23,17 @@
       "copertina": "files/bookpad/copertina-1797012913182.jpg"
     }
   ],
-  "file": []
+  "file": [
+    {
+      "id": "mxjb4bp6idxk",
+      "progetto": "bookpad",
+      "titolo": "Cos’è e come funziona",
+      "nome": "cos-e-e-come-funziona.pdf",
+      "path": "files/bookpad/1797012958417-cos-e-e-come-funziona.pdf",
+      "tipo": "pdf",
+      "dimensione": 80308,
+      "note": "",
+      "caricato": "2026-12-11T18:16:02.106Z"
+    }
+  ]
 }

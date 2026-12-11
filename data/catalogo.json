@@ -27,7 +27,8 @@
       "nome": "OldPhoneDeck",
       "descrizione": "Riutilizza un vecchio smartphone o tablet come centro di controllo per il tuo PC",
       "creato": "2026-12-11T18:18:49.503Z",
-      "parent": "vecchi-device"
+      "parent": "vecchi-device",
+      "copertina": "files/oldphonedeck/copertina-1797013393448.jpg"
     }
   ],
   "file": [

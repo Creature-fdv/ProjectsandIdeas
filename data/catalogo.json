@@ -519,6 +519,28 @@
       "dimensione": 3167139,
       "note": "",
       "caricato": "2026-12-12T22:13:58.520Z"
+    },
+    {
+      "id": "mxkz3szcguzz",
+      "progetto": "vaso-pensile",
+      "titolo": "af5c75b8-d940-446f-8017-57d6a437b023",
+      "nome": "af5c75b8-d940-446f-8017-57d6a437b023.jpeg",
+      "path": "files/vaso-pensile/1797113712471-af5c75b8-d940-446f-8017-57d6a437b023.jpeg",
+      "tipo": "image",
+      "dimensione": 99456,
+      "note": "",
+      "caricato": "2026-12-12T22:15:14.808Z"
+    },
+    {
+      "id": "mxkz3usqo75k",
+      "progetto": "vaso-pensile",
+      "titolo": "96378415-97a2-41a4-b1a6-07a4c8679143",
+      "nome": "96378415-97a2-41a4-b1a6-07a4c8679143.jpeg",
+      "path": "files/vaso-pensile/1797113714809-96378415-97a2-41a4-b1a6-07a4c8679143.jpeg",
+      "tipo": "image",
+      "dimensione": 115530,
+      "note": "",
+      "caricato": "2026-12-12T22:15:17.162Z"
     }
   ]
 }

@@ -478,6 +478,39 @@
       "dimensione": 547865,
       "note": "",
       "caricato": "2026-12-12T22:13:27.015Z"
+    },
+    {
+      "id": "mxkz1weduhkd",
+      "progetto": "sottopentola",
+      "titolo": "IMG_3379",
+      "nome": "img-3379.jpeg",
+      "path": "files/sottopentola/1797113619411-img-3379.jpeg",
+      "tipo": "image",
+      "dimensione": 3866982,
+      "note": "",
+      "caricato": "2026-12-12T22:13:45.925Z"
+    },
+    {
+      "id": "mxkz20zc78iu",
+      "progetto": "sottopentola",
+      "titolo": "IMG_3380",
+      "nome": "img-3380.jpeg",
+      "path": "files/sottopentola/1797113625925-img-3380.jpeg",
+      "tipo": "image",
+      "dimensione": 3658678,
+      "note": "",
+      "caricato": "2026-12-12T22:13:51.864Z"
+    },
+    {
+      "id": "mxkz26488thc",
+      "progetto": "sottopentola",
+      "titolo": "IMG_3378",
+      "nome": "img-3378.jpeg",
+      "path": "files/sottopentola/1797113631865-img-3378.jpeg",
+      "tipo": "image",
+      "dimensione": 3167139,
+      "note": "",
+      "caricato": "2026-12-12T22:13:58.520Z"
     }
   ]
 }

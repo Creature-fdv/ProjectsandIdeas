@@ -100,6 +100,14 @@
       "creato": "2026-12-12T08:33:14.266Z",
       "parent": "giochi",
       "copertina": "files/tris/copertina-1797064394267.jpeg"
+    },
+    {
+      "id": "sottopentola",
+      "nome": "Sottopentola",
+      "descrizione": "Riutilizza i tuoi tappi di sughero per creare un pratico sotto pentola",
+      "creato": "2026-12-12T09:04:34.812Z",
+      "parent": "riciclo",
+      "copertina": "files/sottopentola/copertina-1797066274813.jpg"
     }
   ],
   "file": [

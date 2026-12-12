@@ -53,6 +53,13 @@
       "creato": "2026-12-12T07:52:24.782Z",
       "parent": "riciclo",
       "copertina": "files/pouff/copertina-1797061944783.jpeg"
+    },
+    {
+      "id": "giochi",
+      "nome": "Giochi",
+      "descrizione": "Giochi per bambini creati Enza buttare via nulla",
+      "creato": "2026-12-12T08:16:16.436Z",
+      "copertina": "files/giochi/copertina-1797063376437.jpeg"
     }
   ],
   "file": [

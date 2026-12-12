@@ -60,6 +60,14 @@
       "descrizione": "Giochi per bambini creati Enza buttare via nulla",
       "creato": "2026-12-12T08:16:16.436Z",
       "copertina": "files/giochi/copertina-1797063376437.jpeg"
+    },
+    {
+      "id": "dama",
+      "nome": "Dama",
+      "descrizione": "Costruisci con i tuoi bambini una dama riutilizzando vecchi tappi di bottiglia",
+      "creato": "2026-12-12T08:17:49.714Z",
+      "parent": "giochi",
+      "copertina": "files/dama/copertina-1797063469714.jpeg"
     }
   ],
   "file": [

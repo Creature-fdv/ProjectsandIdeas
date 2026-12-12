@@ -270,6 +270,72 @@
       "dimensione": 652134,
       "note": "",
       "caricato": "2026-12-12T08:19:26.388Z"
+    },
+    {
+      "id": "mxk5g2q2kkjp",
+      "progetto": "tappeto",
+      "titolo": "5483ffb8-ae8d-448a-833d-4bbf22eb7160",
+      "nome": "5483ffb8-ae8d-448a-833d-4bbf22eb7160.jpeg",
+      "path": "files/tappeto/1797063895447-5483ffb8-ae8d-448a-833d-4bbf22eb7160.jpeg",
+      "tipo": "image",
+      "dimensione": 358668,
+      "note": "",
+      "caricato": "2026-12-12T08:24:58.826Z"
+    },
+    {
+      "id": "mxk5g4tbxfxx",
+      "progetto": "tappeto",
+      "titolo": "9c032263-efce-4584-8bb7-e35ed89216c7",
+      "nome": "9c032263-efce-4584-8bb7-e35ed89216c7.jpeg",
+      "path": "files/tappeto/1797063898826-9c032263-efce-4584-8bb7-e35ed89216c7.jpeg",
+      "tipo": "image",
+      "dimensione": 391636,
+      "note": "",
+      "caricato": "2026-12-12T08:25:01.535Z"
+    },
+    {
+      "id": "mxk5g75yp5qk",
+      "progetto": "tappeto",
+      "titolo": "046b172b-e22f-466c-ad00-c11880e97393",
+      "nome": "046b172b-e22f-466c-ad00-c11880e97393.jpeg",
+      "path": "files/tappeto/1797063901535-046b172b-e22f-466c-ad00-c11880e97393.jpeg",
+      "tipo": "image",
+      "dimensione": 254602,
+      "note": "",
+      "caricato": "2026-12-12T08:25:04.582Z"
+    },
+    {
+      "id": "mxk5g9cobqu2",
+      "progetto": "tappeto",
+      "titolo": "05c1033f-6909-4f9b-bf59-d7359fff0aeb",
+      "nome": "05c1033f-6909-4f9b-bf59-d7359fff0aeb.jpeg",
+      "path": "files/tappeto/1797063904582-05c1033f-6909-4f9b-bf59-d7359fff0aeb.jpeg",
+      "tipo": "image",
+      "dimensione": 231411,
+      "note": "",
+      "caricato": "2026-12-12T08:25:07.416Z"
+    },
+    {
+      "id": "mxk5gbdbeu38",
+      "progetto": "tappeto",
+      "titolo": "401c3082-62d5-4e6e-8588-c7494023da62",
+      "nome": "401c3082-62d5-4e6e-8588-c7494023da62.jpeg",
+      "path": "files/tappeto/1797063907416-401c3082-62d5-4e6e-8588-c7494023da62.jpeg",
+      "tipo": "image",
+      "dimensione": 203483,
+      "note": "",
+      "caricato": "2026-12-12T08:25:10.032Z"
+    },
+    {
+      "id": "mxk5gdy113kl",
+      "progetto": "tappeto",
+      "titolo": "6c65d049-ddc4-44e5-8a44-df24dd0b6c1d",
+      "nome": "6c65d049-ddc4-44e5-8a44-df24dd0b6c1d.jpeg",
+      "path": "files/tappeto/1797063910033-6c65d049-ddc4-44e5-8a44-df24dd0b6c1d.jpeg",
+      "tipo": "image",
+      "dimensione": 280924,
+      "note": "",
+      "caricato": "2026-12-12T08:25:13.369Z"
     }
   ]
 }

@@ -68,6 +68,14 @@
       "creato": "2026-12-12T08:17:49.714Z",
       "parent": "giochi",
       "copertina": "files/dama/copertina-1797063469714.jpeg"
+    },
+    {
+      "id": "tappeto",
+      "nome": "Tappeto",
+      "descrizione": "Un semplice e morbido tappeto fatto con una rete da giardino",
+      "creato": "2026-12-12T08:24:19.504Z",
+      "parent": "riciclo",
+      "copertina": "files/tappeto/copertina-1797063859504.jpeg"
     }
   ],
   "file": [

@@ -448,6 +448,17 @@
       "dimensione": 131192,
       "note": "",
       "caricato": "2026-12-12T08:33:48.664Z"
+    },
+    {
+      "id": "mxk5s4tyqwi3",
+      "progetto": "tris",
+      "titolo": "Istruzioni",
+      "nome": "istruzioni.pdf",
+      "path": "files/tris/1797064457871-istruzioni.pdf",
+      "tipo": "pdf",
+      "dimensione": 539394,
+      "note": "",
+      "caricato": "2026-12-12T08:34:21.430Z"
     }
   ]
 }

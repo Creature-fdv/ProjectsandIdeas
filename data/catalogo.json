@@ -84,6 +84,14 @@
       "creato": "2026-12-12T08:27:21.586Z",
       "parent": "riciclo",
       "copertina": "files/portaoggetti/copertina-1797064041586.jpeg"
+    },
+    {
+      "id": "vaso-clessidra",
+      "nome": "Vaso clessidra",
+      "descrizione": "Un simpatico vasetto per le tue piantine",
+      "creato": "2026-12-12T08:29:25.396Z",
+      "parent": "riciclo",
+      "copertina": "files/vaso-clessidra/copertina-1797064165396.jpeg"
     }
   ],
   "file": [

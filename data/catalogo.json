@@ -108,6 +108,13 @@
       "creato": "2026-12-12T09:04:34.812Z",
       "parent": "riciclo",
       "copertina": "files/sottopentola/copertina-1797066274813.jpg"
+    },
+    {
+      "id": "vaso-pensile",
+      "nome": "Vaso pensile",
+      "descrizione": "",
+      "creato": "2026-12-12T22:14:32.035Z",
+      "parent": "riciclo"
     }
   ],
   "file": [

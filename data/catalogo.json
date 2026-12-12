@@ -355,6 +355,28 @@
       "dimensione": 637132,
       "note": "",
       "caricato": "2026-12-12T08:25:52.241Z"
+    },
+    {
+      "id": "mxk5jomd6wff",
+      "progetto": "portaoggetti",
+      "titolo": "09e445b6-b912-4464-ac60-4f766f18101f",
+      "nome": "09e445b6-b912-4464-ac60-4f766f18101f.jpeg",
+      "path": "files/portaoggetti/1797064063436-09e445b6-b912-4464-ac60-4f766f18101f.jpeg",
+      "tipo": "image",
+      "dimensione": 170394,
+      "note": "",
+      "caricato": "2026-12-12T08:27:47.174Z"
+    },
+    {
+      "id": "mxk5jqjn0dl3",
+      "progetto": "portaoggetti",
+      "titolo": "e0b3cf6b-4f1f-4bc5-8060-e8968dd494bb",
+      "nome": "e0b3cf6b-4f1f-4bc5-8060-e8968dd494bb.jpeg",
+      "path": "files/portaoggetti/1797064067174-e0b3cf6b-4f1f-4bc5-8060-e8968dd494bb.jpeg",
+      "tipo": "image",
+      "dimensione": 159384,
+      "note": "",
+      "caricato": "2026-12-12T08:27:49.668Z"
     }
   ]
 }

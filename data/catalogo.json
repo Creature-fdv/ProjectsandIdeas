@@ -124,6 +124,13 @@
       "creato": "2026-12-12T22:16:28.192Z",
       "parent": "riciclo",
       "copertina": "files/lampada-bottiglia/copertina-1797113788193.jpeg"
+    },
+    {
+      "id": "lampada-gruccia",
+      "nome": "Lampada gruccia",
+      "descrizione": "",
+      "creato": "2026-12-12T22:18:33.124Z",
+      "parent": "riciclo"
     }
   ],
   "file": [

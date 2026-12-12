@@ -120,7 +120,7 @@
     {
       "id": "lampada-bottiglia",
       "nome": "Lampada bottiglia",
-      "descrizione": "ATTENZIONE: effettuare collegamenti elettrici solo se competenti",
+      "descrizione": "⚠️ ATTENZIONE: effettuare collegamenti elettrici solo se competenti",
       "creato": "2026-12-12T22:16:28.192Z",
       "parent": "riciclo",
       "copertina": "files/lampada-bottiglia/copertina-1797113788193.jpeg"

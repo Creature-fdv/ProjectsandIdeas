@@ -76,6 +76,14 @@
       "creato": "2026-12-12T08:24:19.504Z",
       "parent": "riciclo",
       "copertina": "files/tappeto/copertina-1797063859504.jpeg"
+    },
+    {
+      "id": "portaoggetti",
+      "nome": "Portaoggetti",
+      "descrizione": "Tutti abbiamo in casa quelle latte rotonde dei biscotti, no?",
+      "creato": "2026-12-12T08:27:21.586Z",
+      "parent": "riciclo",
+      "copertina": "files/portaoggetti/copertina-1797064041586.jpeg"
     }
   ],
   "file": [

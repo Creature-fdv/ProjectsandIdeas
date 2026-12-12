@@ -92,6 +92,14 @@
       "creato": "2026-12-12T08:29:25.396Z",
       "parent": "riciclo",
       "copertina": "files/vaso-clessidra/copertina-1797064165396.jpeg"
+    },
+    {
+      "id": "tris",
+      "nome": "Tris",
+      "descrizione": "Crea un piccolo tris portatile con dei tappi di bottiglia",
+      "creato": "2026-12-12T08:33:14.266Z",
+      "parent": "giochi",
+      "copertina": "files/tris/copertina-1797064394267.jpeg"
     }
   ],
   "file": [

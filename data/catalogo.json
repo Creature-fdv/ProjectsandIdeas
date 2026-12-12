@@ -45,6 +45,14 @@
       "creato": "2026-12-11T18:29:42.019Z",
       "parent": "vecchi-device",
       "copertina": "files/gamephone/copertina-1797013833783.jpg"
+    },
+    {
+      "id": "pouff",
+      "nome": "Pouff",
+      "descrizione": "Crea un simpatico Pouff riciclando delle bottiglie del latte",
+      "creato": "2026-12-12T07:52:24.782Z",
+      "parent": "riciclo",
+      "copertina": "files/pouff/copertina-1797061944783.jpeg"
     }
   ],
   "file": [

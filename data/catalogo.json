@@ -415,6 +415,39 @@
       "dimensione": 623203,
       "note": "",
       "caricato": "2026-12-12T08:31:27.453Z"
+    },
+    {
+      "id": "mxk5rbcy8yda",
+      "progetto": "tris",
+      "titolo": "973f3e0b-1355-484f-b6db-ef1ecdae5259",
+      "nome": "973f3e0b-1355-484f-b6db-ef1ecdae5259.jpeg",
+      "path": "files/tris/1797064420790-973f3e0b-1355-484f-b6db-ef1ecdae5259.jpeg",
+      "tipo": "image",
+      "dimensione": 169893,
+      "note": "",
+      "caricato": "2026-12-12T08:33:43.234Z"
+    },
+    {
+      "id": "mxk5rdht5k6d",
+      "progetto": "tris",
+      "titolo": "220261df-52db-47d3-a481-dcf5398759e5",
+      "nome": "220261df-52db-47d3-a481-dcf5398759e5.jpeg",
+      "path": "files/tris/1797064423234-220261df-52db-47d3-a481-dcf5398759e5.jpeg",
+      "tipo": "image",
+      "dimensione": 116308,
+      "note": "",
+      "caricato": "2026-12-12T08:33:46.002Z"
+    },
+    {
+      "id": "mxk5rfjsw0ki",
+      "progetto": "tris",
+      "titolo": "4d677af7-0def-4dc7-8a13-f33b776d8308",
+      "nome": "4d677af7-0def-4dc7-8a13-f33b776d8308.jpeg",
+      "path": "files/tris/1797064426002-4d677af7-0def-4dc7-8a13-f33b776d8308.jpeg",
+      "tipo": "image",
+      "dimensione": 131192,
+      "note": "",
+      "caricato": "2026-12-12T08:33:48.664Z"
     }
   ]
 }

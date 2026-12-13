@@ -642,6 +642,17 @@
       "dimensione": 148402,
       "note": "",
       "caricato": "2026-12-13T07:06:06.427Z"
+    },
+    {
+      "id": "mxli31xeipd1",
+      "progetto": "cornhole",
+      "titolo": "Istruzioni",
+      "nome": "istruzioni.pdf",
+      "path": "files/cornhole/1797145588699-istruzioni.pdf",
+      "tipo": "pdf",
+      "dimensione": 593542,
+      "note": "",
+      "caricato": "2026-12-13T07:06:32.451Z"
     }
   ]
 }

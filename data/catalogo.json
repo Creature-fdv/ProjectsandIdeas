@@ -620,6 +620,28 @@
       "dimensione": 637422,
       "note": "",
       "caricato": "2026-12-12T22:19:57.896Z"
+    },
+    {
+      "id": "mxli2fqy8mgl",
+      "progetto": "cornhole",
+      "titolo": "DSC00505",
+      "nome": "dsc00505.jpeg",
+      "path": "files/cornhole/1797145559689-dsc00505.jpeg",
+      "tipo": "image",
+      "dimensione": 446342,
+      "note": "",
+      "caricato": "2026-12-13T07:06:03.706Z"
+    },
+    {
+      "id": "mxli2huj0zuo",
+      "progetto": "cornhole",
+      "titolo": "DSC00478",
+      "nome": "dsc00478.jpeg",
+      "path": "files/cornhole/1797145563708-dsc00478.jpeg",
+      "tipo": "image",
+      "dimensione": 148402,
+      "note": "",
+      "caricato": "2026-12-13T07:06:06.427Z"
     }
   ]
 }
